@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>My Mood Tracker</h1>
+    {% if moods %}
+        {% for entry in moods %}
+            <div>
+                <p><strong>Date:</strong> {{ entry.date }}</p>
+                <p><strong>Mood:</strong> {{ entry.mood }}</p>
+                <p><strong>Notes:</strong> {{ entry.notes }}</p>
+                <hr>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No moods recorded yet.</p>
+    {% endif %}
+    <a href="/add">Add Mood</a>
+    <a href="/search">Search Moods</a>
+    <a href="/logout">Logout</a>
+</body>
+</html>
